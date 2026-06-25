@@ -20,7 +20,9 @@ If you don't have an account, you can sign up on the web site by clicking the [S
 
 ## The Feeds
 
-After logging in, you'll see tabs at the bottom of the screen — one for each content area you have access to:
+After logging in, you'll see tabs at the bottom of the screen — one for each content area you have enabled:
+
+<img width="480" alt="" src="https://github.com/user-attachments/assets/e2275070-c0bb-40b4-9322-0e674a7520e2" />
 
 | Tab | Content |
 |-----|---------|
@@ -30,9 +32,11 @@ After logging in, you'll see tabs at the bottom of the screen — one for each c
 | **Options Insights** | Options-specific discussion (paid add-on) |
 | **Settings** | App preferences |
 
-If you haven't enabled Stock Insights or Options Insights, those tabs won't appear. If you aren't subscribed to those services, even if the tabs appear, they will be empty.
+Paid services are manually enabled from the Settings tab. If you haven't enabled Stock Insights or Options Insights, those tabs won't appear. If you aren't subscribed to those services, even if the tabs appear, they will be empty.
 
-<img width="480" alt="" src="https://github.com/user-attachments/assets/e2275070-c0bb-40b4-9322-0e674a7520e2" />
+When a tab has unread content, it will have a red "badge" indicating this. Be aware that the determination of unread content is hit-or-miss, for very good technical reasons. You may have a tab that doesn't show the badge, but when you select that tab it suddenly does.
+
+### Members Area
 
 The app opens to the Members Area tab by default. This is a flat list of posts from the main newsletter feed, newest first. Each row shows the post title, author, and date.
 
