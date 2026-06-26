@@ -54,14 +54,6 @@ The Members Forum, Stock Insights, and Options Insights tabs all work the same w
 
 <img width="480" alt="Simulator Screenshot - Forum with unread topics" src="https://github.com/user-attachments/assets/1daefc2e-64c3-4fad-8400-914e95058d93" />
 
-### Browsing topics
-
-Each topic shows its title and the date of its most recent post. When a topic has unread posts, a green **[new]** badge appears next to the title, and a snippet of the latest post is shown below it — so you can often tell at a glance whether a topic is worth opening.
-
-Tap the **[new]** badge on a topic to mark all its posts read without expanding it. Tap anywhere else on the topic row to expand it and see individual posts.
-
-<img width="480" alt="Simulator Screenshot - expanded topic" src="https://github.com/user-attachments/assets/0d31f7dc-67f7-43f8-964a-f97c91c0905f" />
-
 ### Hiding a topic
 
 If a topic doesn't interest you, tap the **✕** button on the right side of its header row. The topic disappears immediately and will not reappear even as new posts are added to it.
@@ -71,6 +63,14 @@ If a topic doesn't interest you, tap the **✕** button on the right side of its
 To restore a hidden topic, go to **Settings** and tap the forum name (e.g., **Members Forum**) to expand its preferences. Any topics you have silenced appear in a **Silenced Topics** list at the bottom of that section. Tap **Re-subscribe** next to a topic to bring it back.
 
 > *Screenshot needed: Settings → Members Forum expanded, showing Silenced Topics list with Re-subscribe buttons*
+
+### Browsing topics
+
+Each topic shows its title and the date of its most recent post. When a topic has unread posts, a green **[new]** badge appears next to the title, and a snippet of the latest post is shown below it — so you can often tell at a glance whether a topic is worth opening.
+
+Tap the **[new]** badge on a topic to mark all its posts read without expanding it. Tap anywhere else on the topic row to expand it and see individual posts.
+
+<img width="480" alt="Simulator Screenshot - expanded topic" src="https://github.com/user-attachments/assets/0d31f7dc-67f7-43f8-964a-f97c91c0905f" />
 
 ### Reading posts
 
