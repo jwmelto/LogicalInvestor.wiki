@@ -62,6 +62,16 @@ Tap the **[new]** badge on a topic to mark all its posts read without expanding 
 
 <img width="480" alt="Simulator Screenshot - expanded topic" src="https://github.com/user-attachments/assets/0d31f7dc-67f7-43f8-964a-f97c91c0905f" />
 
+### Hiding a topic
+
+If a topic doesn't interest you, tap the **✕** button on the right side of its header row. The topic disappears immediately and will not reappear even as new posts are added to it.
+
+> *Screenshot needed: forum topic row with ✕ button visible on the right*
+
+To restore a hidden topic, go to **Settings** and tap the forum name (e.g., **Members Forum**) to expand its preferences. Any topics you have silenced appear in a **Silenced Topics** list at the bottom of that section. Tap **Re-subscribe** next to a topic to bring it back.
+
+> *Screenshot needed: Settings → Members Forum expanded, showing Silenced Topics list with Re-subscribe buttons*
+
 ### Reading posts
 
 Expanded topics show individual posts with author, date, and a content snippet. Tap a post to open it in your browser with your login applied automatically.
@@ -186,8 +196,11 @@ Long-press any post or topic preview to see a menu with two options:
 |---------|-------------|
 | **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes) |
 | **Stock Insights / Options Insights** | Show or hide these tabs |
+| **Members Forum / Stock Insights / Options Insights** (expandable) | Tap a forum name to expand its preferences, including the **Silenced Topics** list for that forum |
 | **Notifications** | Enable/disable alerts, set push level (Minimal / Standard / All), configure author whitelist and minimum content length |
 | **Log Out** | Signs you out and returns to the login screen |
+
+> *Screenshot needed: Settings screen overview*
 
 ---
 
