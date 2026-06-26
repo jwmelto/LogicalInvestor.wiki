@@ -18,7 +18,7 @@ If you don't have an account, you can sign up on the web site by clicking the [S
 
 ---
 
-## The Feeds
+## The Tabs
 
 After logging in, you'll see tabs at the bottom of the screen — one for each content area you have enabled:
 
@@ -27,67 +27,52 @@ After logging in, you'll see tabs at the bottom of the screen — one for each c
 | Tab | Content |
 |-----|---------|
 | **Members Area** | Main members newsletter feed |
-| **Members Forum** | Logical Investor forum |
+| **Members Forum** | Logical Investor community forum |
 | **Stock Insights** | Stock Insights forum (paid add-on) |
 | **Options Insights** | Options Insights forum (paid add-on) |
 | **Settings** | App preferences |
 
-Paid services are manually enabled from the Settings tab. If you haven't enabled Stock Insights or Options Insights, those tabs won't appear. If you aren't subscribed to those services, even if the tabs appear, they will be empty.
+Stock Insights and Options Insights are hidden by default. To see them, go to **Settings** and enable the toggles — the tabs will appear immediately. If you enable a tab but aren't subscribed to that service, it will be empty.
 
-When a tab has unread content, it will have a red "badge" indicating this. Be aware that the determination of unread content is hit-or-miss, for very good technical reasons. You may have a tab that doesn't show the badge, but when you select that tab it suddenly does.
+When a tab has unread content, a red dot appears on it. Each tab also has a **Mark all read** button at the top — tap it to clear all unread indicators at once. This is especially handy when you first install and want to dismiss the historical backlog without reading everything.
 
-### Members Area
+---
 
-The app opens to the Members Area tab by default. This is a flat list of posts from the main newsletter feed, newest first. Each row shows the post title, author, and date.
+## Members Area
+
+The app opens to the Members Area by default. It shows the main newsletter posts in reverse chronological order — newest first. Each row shows the post title, author, and date, along with a snippet of the content.
 
 <img width="480" alt="Simulator Screenshot - members area" src="https://github.com/user-attachments/assets/afa62768-f7f0-4a7a-9ff9-253d4f744469" />
 
-### Technical limitations
-
-The underlying RSS feed (the notification of activity) returns the 25 most recently updated items. These items are used to initially populate your display. If a single topic has been very active (as happens some times), your list of topics may be a significant subset of the topics visible on the web site. As topics are posted to, they will percolate to the top. In general, you will never see all the content that is available on the web site, but you will be able to keep up with current activity.
-
-Notice in the above screenshot that only two topics are displayed. That is because the 25 most recent posts on that forum were in those two topics (exclusively). 
-
-Once a topic is visible, expanding it will fetch the 25 most recent posts for **that topic**. 
+A green **[new]** badge marks posts you haven't opened yet. Tap the **[new]** badge to mark a post read without opening it. Tap the post itself to open it in your browser — your login is applied automatically.
 
 ---
 
-## Reading Posts
+## Forums
 
-Each unread forum post (or all Members Area posts) display a snippet of the content. This may be sufficient, or you can tap the post to open it. The post loads in a web browser with your authentication applied automatically.
-
-Forums are organized in two manners:
-- **Flat feeds** : each post appears at the top level of the tab. The **Members Area** tab is organized this way.
-- **Threaded feeds** : each post is grouped with other pots associated with the same _topic_. 
-
-Threaded feeds are grouped in collapsible **topics**. If all the posts in the topic have been read, nothing will be displayed below the (collapsed) topic. If you tap on the topic header, it will expand and fetch the RSS feed for just that topic.
-
-### Unread Badges
-
-A green **[new]** badge marks posts you haven't read yet. The tab bar also shows a red dot on any tab has unread content.
-
-### Mark All Read
-
-Each feed has a **Mark all read** button in the header. Tap it to clear all unread badges in that feed at once. This is useful when you first install the app and want to dismiss the historical backlog.
-
-### Navigation 
-
-- **Flat feeds** (Members Area): tap the **[new]** badge next to a post to mark it read *without* opening it.
-- **Forum feeds** (Members Forum, Stock/Options Insights): posts are grouped by topic. Tap the **[new]** badge on a topic to mark all posts in that topic as read.
+The Members Forum, Stock Insights, and Options Insights tabs all work the same way. Content is organized by **topic** — an ongoing discussion about a specific subject, stock ticker, or trade idea. Topics are sorted by most recent activity, so active discussions always appear near the top.
 
 <img width="480" height="2796" alt="Simulator Screenshot - Forum with unread topics" src="https://github.com/user-attachments/assets/1daefc2e-64c3-4fad-8400-914e95058d93" />
 
----
+### Browsing topics
 
-## Forum Topics
+Each topic shows its title and the date of its most recent post. When a topic has unread posts, a green **[new]** badge appears next to the title, and a snippet of the latest post is shown below it — so you can often tell at a glance whether a topic is worth opening.
 
-Forum tabs organize content by topic (e.g., a thread about a specific stock ticker). Topics are sorted by most recent activity, so active discussions float to the top.
-
-- Tap a topic to expand it and see its posts.
-- A preview snippet of the latest post appears below the topic title when there are unread posts.
-- Tap the topic's **[new]** badge to mark all posts in that topic as read without opening them.
+Tap the **[new]** badge on a topic to mark all its posts read without expanding it. Tap anywhere else on the topic row to expand it and see individual posts.
 
 > *Screenshot needed: expanded topic showing posts with [new] badges and preview snippet*
+
+### Reading posts
+
+Expanded topics show individual posts with author, date, and a content snippet. Tap a post to open it in your browser with your login applied automatically.
+
+### Technical limitations
+
+The app learns about topics by watching which ones appear in the most recent activity feed. That feed returns the 25 most recently updated posts across the entire forum. If a small number of topics have been very active, other topics may not appear at all until they receive new posts and float up. This is a limitation of how the site publishes its activity feed.
+
+Notice in the forum screenshot above that only two topics are displayed — that's because all 25 of the most recent posts were in those two topics. As other topics receive new posts, they'll appear.
+
+Once a topic is visible, expanding it fetches the 25 most recent posts specifically for that topic.
 
 ---
 
@@ -95,13 +80,13 @@ Forum tabs organize content by topic (e.g., a thread about a specific stock tick
 
 ### Automatic Refresh
 
-The app refreshes feeds automatically in the background — both while you're using it and while it's closed. When you return to the app, badge counts are already up to date.
+The app refreshes content automatically in the background — both while you're using it and while it's closed. When you return to the app, badge counts are already up to date.
 
 You can control how often the foreground refresh fires in **Settings → Refresh Interval**.
 
 ### Pull to Refresh
 
-Swipe down on any feed to force an immediate refresh.
+Swipe down on any tab to force an immediate refresh.
 
 ---
 
@@ -136,7 +121,6 @@ Separately, the app registers a background task with iOS. When iOS decides to wa
 - **Apple controls the schedule.** The app requests a refresh interval, but iOS decides when to actually run it — and may delay it by hours based on battery, usage patterns, and other factors. This is a platform constraint with no workaround.
 - **Low Power Mode disables background refresh entirely.** When your device is in Low Power Mode, iOS suspends background app activity.
 - **Infrequently-used apps get deprioritized.** iOS learns your usage patterns. If you rarely open the app, iOS may run its background task less often or not at all.
-- **Background refresh does not run in the iOS Simulator** — physical device only.
 
 #### How they work together
 
@@ -201,7 +185,7 @@ Long-press any post or topic preview to see a menu with two options:
 | Setting | What it does |
 |---------|-------------|
 | **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes) |
-| **Stock Insights / Options Insights** | Show or hide these tabs if you have access but don't want them cluttering the tab bar |
+| **Stock Insights / Options Insights** | Show or hide these tabs |
 | **Notifications** | Enable/disable alerts, set push level (Minimal / Standard / All), configure author whitelist and minimum content length |
 | **Log Out** | Signs you out and returns to the login screen |
 
