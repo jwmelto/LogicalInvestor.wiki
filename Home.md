@@ -40,7 +40,7 @@ When a tab has unread content, a red dot appears on it. Each tab also has a **Ma
 
 ## Members Area
 
-The app opens to the Members Area by default. It shows the main newsletter posts in reverse chronological order — newest first. Each row shows the post title, author, and date, along with a snippet of the content.
+The app opens to the Members Area by default. It shows the main newsletter posts in reverse chronological order — newest first. Each row shows the post title along with a snippet of the content, and the author and date.
 
 <img width="480" alt="Simulator Screenshot - members area" src="https://github.com/user-attachments/assets/afa62768-f7f0-4a7a-9ff9-253d4f744469" />
 
