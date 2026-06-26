@@ -87,7 +87,7 @@ Forum tabs organize content by topic (e.g., a thread about a specific stock tick
 - A preview snippet of the latest post appears below the topic title when there are unread posts.
 - Tap the topic's **[new]** badge to mark all posts in that topic as read without opening them.
 
-> **Screenshot: Expanded topic with posts**
+> *Screenshot needed: expanded topic showing posts with [new] badges and preview snippet*
 
 ---
 
@@ -107,27 +107,92 @@ Swipe down on any feed to force an immediate refresh.
 
 ## Notifications
 
-The app can notify you when new posts appear, even when the app is closed.
+The app can alert you when actionable new posts appear — new picks, entry and exit signals, averaging-down triggers — even when the app is closed. Two independent mechanisms work together to deliver these alerts.
 
-### Enabling Notifications
+### How notifications are delivered
 
-Go to **Settings → Notifications** and turn on **Enable Notifications**. The app will ask for permission the first time.
+#### Push notifications (server-driven)
 
-### Filtering Notifications
+A server checks the feeds on a schedule and sends alerts directly to your device via Apple Push Notification Service (APNs). This does **not** require the app to be running.
 
-By default, no notifications are sent. You can configure two filters:
+The server polls on a market-aware schedule:
+- Every **5 minutes** during trading hours (9:15 AM – 2:00 PM ET, weekdays)
+- Every **15 minutes** during the late-day window (2:00 PM – 4:15 PM ET, weekdays)
+- Every **60 minutes** overnight and on weekends
 
-**Author filter** — notify only when specific authors post. Add an author name to the list; the app matches by partial name (e.g., "Sean" matches "Sean Hyman").
+Push notifications are the most reliable delivery path during market hours.
 
-**Minimum content length** — skip very short posts (replies, acknowledgments). The slider sets the minimum number of characters a post must contain to trigger a notification.
+> *Screenshot needed: push notification banner arriving on lock screen or notification center*
 
-Both filters must pass for a notification to fire.
+**Technical limitations of push:**
+- You will not see a notification banner if the app is open in the foreground — iOS suppresses banners for the currently active app. The post will still appear when you view the feed.
+- Push delivery depends on an active internet connection at the time the alert is sent.
+
+#### Background refresh notifications (device-driven)
+
+Separately, the app registers a background task with iOS. When iOS decides to wake the app in the background, it fetches the latest feeds and fires local notifications for any new posts that pass your filters.
+
+**Technical limitations of background refresh:**
+- **Apple controls the schedule.** The app requests a refresh interval, but iOS decides when to actually run it — and may delay it by hours based on battery, usage patterns, and other factors. This is a platform constraint with no workaround.
+- **Low Power Mode disables background refresh entirely.** When your device is in Low Power Mode, iOS suspends background app activity.
+- **Infrequently-used apps get deprioritized.** iOS learns your usage patterns. If you rarely open the app, iOS may run its background task less often or not at all.
+- **Background refresh does not run in the iOS Simulator** — physical device only.
+
+#### How they work together
+
+Push covers the period when the server is actively polling (primarily trading hours). Background refresh acts as a safety net — it catches posts the server may not have pushed, updates badge counts while the app is closed, and keeps the app current during off-hours. Between the two mechanisms, you should receive timely alerts for actionable content under normal conditions.
+
+---
+
+### Push Notification Level
+
+When you enable notifications, you choose how aggressively the server sends push alerts. This setting controls the **push** path only; background refresh always applies your author and content filters regardless.
+
+| Level | What triggers a push |
+|-------|---------------------|
+| **Minimal** | Members Area (newsletter) posts only. Forum posts are never pushed. Best for subscribers who only want the highest-signal alerts. |
+| **Standard** | Members Area always; forum posts only when they pass all content filters (see below). This is the default. |
+| **All** | Members Area always; every post from the author whitelist, regardless of length or content. |
+
+> *Screenshot needed: Settings → Notifications screen showing the push level selector (Minimal / Standard / All)*
+
+---
+
+### Content Filters
+
+Content filters apply to **Standard** level push notifications and to all background refresh notifications. A post must pass **all three** to trigger an alert.
+
+**1. Author filter**
+Notify only when specific authors post. Add a name to the list; matching is partial and case-insensitive (e.g., "Sean" matches "Sean Hyman"). If the list is empty, all authors pass this filter.
+
+**2. Minimum content length**
+Skip very short posts — brief replies, acknowledgments, one-liners. The slider sets the minimum number of characters a post must contain (default: 200). This filters out noise without requiring you to read the content.
+
+**3. Action signal** *(Standard level only)*
+Even a long post doesn't trigger an alert unless it contains recognizable trade action language. The app looks for patterns like:
+- New pick announcements
+- Tranche entry prices ("1st Tranche: $210")
+- Buy or entry instructions with a specific price
+- Sell commands ("sell half", "selling half of your position")
+- Averaging-down triggers
+- Urgency markers ("IMMEDIATELY")
+
+Purely educational posts, emotional coaching, market philosophy, and status updates — even lengthy ones — do not trigger alerts under this filter.
+
+> These patterns are tuned heuristically and will be refined over time as real-world data is collected.
+
+> *Screenshot needed: Settings → Notifications screen showing author whitelist and minimum length slider*
+
+---
 
 ### Adding Authors Quickly
 
-Long-press any post or topic preview to add that post's author directly to your notification whitelist. You don't need to type the name manually.
+Long-press any post or topic preview to see a menu with two options:
 
-> **Screenshot: Long-press menu**
+- **Add author to alerts** — adds that post's author directly to your notification whitelist without typing.
+- **Report: missed alert** — opens a pre-filled email to report a post that should have triggered a notification but didn't. The email includes the post title, author, link, and the excerpt the app actually filtered on, so the alert criteria can be reviewed and tuned.
+
+> *Screenshot needed: long-press menu on a post showing "Add author to alerts" and "Report: missed alert" options*
 
 ---
 
@@ -137,7 +202,7 @@ Long-press any post or topic preview to add that post's author directly to your 
 |---------|-------------|
 | **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes) |
 | **Stock Insights / Options Insights** | Show or hide these tabs if you have access but don't want them cluttering the tab bar |
-| **Notifications** | Enable/disable, author whitelist, minimum content length |
+| **Notifications** | Enable/disable alerts, set push level (Minimal / Standard / All), configure author whitelist and minimum content length |
 | **Log Out** | Signs you out and returns to the login screen |
 
 ---
@@ -159,7 +224,10 @@ Pull down to refresh. If feeds still don't update, check your internet connectio
 These feeds are only populated if your logicalinvestor.net account includes that subscription. If your subscription is active but posts don't appear, log out and log back in to refresh your session.
 
 **I'm not receiving notifications.**  
-Check that notifications are enabled both in **Settings → Notifications** and in the iOS/Android system Settings for the app. Also confirm you have at least one author in the whitelist — without a filter, no notifications fire.
+Check that notifications are enabled both in **Settings → Notifications** and in the iOS/Android system Settings for the app. Also confirm you have at least one author in the whitelist — without a filter, no notifications fire. If you are receiving some but missing others, review the Action Signal filter criteria above; substantive but non-actionable posts are intentionally filtered out at Standard level.
+
+**Notifications are delayed.**  
+Background refresh timing is controlled by iOS, not the app. For the most timely alerts, ensure push notifications are enabled (Standard or All level) — these are server-driven and not subject to iOS scheduling constraints.
 
 **I want to log in with a different account.**  
 Go to **Settings → Log Out**, then log in with the new credentials.
