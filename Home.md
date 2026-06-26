@@ -76,7 +76,7 @@ Tap the **[new]** badge on a topic to mark all its posts read without expanding 
 
 Expanded topics show individual posts with author, date, and a content snippet. Tap a post to open it in your browser with your login applied automatically.
 
-Individual unread posts inside an expanded topic also show a **[new]** badge, so you can scan and see exactly which ones you haven't read. Tap the topic's **[new]** badge (on the collapsed header) to mark the entire topic read at once.
+Unread tracking is at the topic level. Tap the topic's **[new]** badge (on the collapsed header) to mark the entire topic read at once.
 
 ### Technical limitations
 
