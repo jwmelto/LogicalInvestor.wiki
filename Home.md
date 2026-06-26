@@ -52,7 +52,7 @@ A green **[new]** badge marks posts you haven't opened yet. Tap the **[new]** ba
 
 The Members Forum, Stock Insights, and Options Insights tabs all work the same way. Content is organized by **topic** — an ongoing discussion about a specific subject, stock ticker, or trade idea. Topics are sorted by most recent activity, so active discussions always appear near the top.
 
-<img width="480" height="2796" alt="Simulator Screenshot - Forum with unread topics" src="https://github.com/user-attachments/assets/1daefc2e-64c3-4fad-8400-914e95058d93" />
+<img width="480" alt="Simulator Screenshot - Forum with unread topics" src="https://github.com/user-attachments/assets/1daefc2e-64c3-4fad-8400-914e95058d93" />
 
 ### Browsing topics
 
@@ -60,7 +60,7 @@ Each topic shows its title and the date of its most recent post. When a topic ha
 
 Tap the **[new]** badge on a topic to mark all its posts read without expanding it. Tap anywhere else on the topic row to expand it and see individual posts.
 
-> *Screenshot needed: expanded topic showing posts with [new] badges and preview snippet*
+<img width="480" alt="Simulator Screenshot - expanded topic" src="https://github.com/user-attachments/assets/0d31f7dc-67f7-43f8-964a-f97c91c0905f" />
 
 ### Reading posts
 
