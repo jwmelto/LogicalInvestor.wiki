@@ -27,9 +27,9 @@ After logging in, you'll see tabs at the bottom of the screen — one for each c
 | Tab | Content |
 |-----|---------|
 | **Members Area** | Main members newsletter feed |
-| **Members Forum** | General member discussion |
-| **Stock Insights** | Stock-specific discussion (paid add-on) |
-| **Options Insights** | Options-specific discussion (paid add-on) |
+| **Members Forum** | Logical Investor forum |
+| **Stock Insights** | Stock Insights forum (paid add-on) |
+| **Options Insights** | Options Insights forum (paid add-on) |
 | **Settings** | App preferences |
 
 Paid services are manually enabled from the Settings tab. If you haven't enabled Stock Insights or Options Insights, those tabs won't appear. If you aren't subscribed to those services, even if the tabs appear, they will be empty.
