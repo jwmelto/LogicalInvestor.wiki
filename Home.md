@@ -220,4 +220,6 @@ Go to **Settings → Log Out**, then log in with the new credentials.
 
 ## Privacy
 
-The app communicates only with logicalinvestor.net. No data is sent to any third party. Your credentials are stored in the device's encrypted keychain and are never transmitted except to the logicalinvestor.net login endpoint.
+The app communicates only with logicalinvestor.net. No data is sent to any third party.
+
+Your username and password are used once — to log in — and are never stored on the device. After a successful login, the app retrieves a personal access token that identifies your account to the site's content feeds. This token is stored in the device's encrypted keychain and is used for all subsequent content requests. You can view your personal access token at any time by visiting [logicalinvestor.net/my-feed-url](https://logicalinvestor.net/my-feed-url) while logged in.
