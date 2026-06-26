@@ -76,6 +76,8 @@ To restore a hidden topic, go to **Settings** and tap the forum name (e.g., **Me
 
 Expanded topics show individual posts with author, date, and a content snippet. Tap a post to open it in your browser with your login applied automatically.
 
+Unread state is tracked at the topic level, not the individual post level. Once you've marked a topic read — or tapped its **[new]** badge — the whole topic is considered read. There are no per-post **[new]** badges inside an expanded topic.
+
 ### Technical limitations
 
 The app learns about topics by watching which ones appear in the most recent activity feed. That feed returns the 25 most recently updated posts across the entire forum. If a small number of topics have been very active, other topics may not appear at all until they receive new posts and float up. This is a limitation of how the site publishes its activity feed.
