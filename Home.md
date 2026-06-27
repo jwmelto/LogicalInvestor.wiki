@@ -124,10 +124,10 @@ This setting controls the **push** path only.
 
 | Level | What triggers a push |
 |-------|---------------------|
-| **All** | Members Area always; every post from the author whitelist, regardless of length or content. |
-| **Standard** | Members Area always; forum posts only when they pass all content filters (see below). This is the default. |
-| **Minimal** | Members Area (newsletter) posts only. Forum posts are never pushed. Best for subscribers who only want the highest-signal alerts. |
-| **None** | Disables push notifications |
+| **All Sean** | Members Area always; every post from Sean in any forum or topic, regardless of content. |
+| **Standard** | Members Area always; forum posts from Sean that contain actionable content; starred SI/OI topics only. This is the default. |
+| **Minimal** | Members Area posts only. Forum posts are never pushed. |
+| **None** | No push notifications. |
 
 > *Screenshot needed: Settings → Notifications screen showing the push level selector (Minimal / Standard / All)*
 
@@ -242,11 +242,11 @@ Background alerts let each user be as verbose as they like.
 
 | Setting | What it does |
 |---------|-------------|
-| **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes). Note shorter refresh intervals can negatively affect battery life. |
-| **Stock Insights / Options Insights** | Show or hide these tabs |
-| **Members Forum / Stock Insights / Options Insights** (expandable) | Tap a forum name to expand its preferences, including the **Silenced Topics** list for that forum |
-| **Notifications** | Enable/disable alerts, set push level (Minimal / Standard / All), configure author whitelist and minimum content length |
-| **Log Out** | Signs you out and returns to the login screen |
+| **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes). Shorter intervals can negatively affect battery life. |
+| **Stock Insights / Options Insights** | Show or hide these optional tabs. |
+| **Members Forum / Stock Insights / Options Insights** (expandable) | Tap a forum name to expand its preferences, including the **Silenced Topics** list for that forum. |
+| **Notifications** | Push notification level (All Sean / Standard / Minimal / None) and local notification settings (enable/disable, author list, minimum content length). See the [Notifications](#notifications) section for details. |
+| **Log Out** | Signs you out and returns to the login screen. |
 
 > *Screenshot needed: Settings screen overview*
 
@@ -268,8 +268,11 @@ Pull down to refresh. If feeds still don't update, check your internet connectio
 **Stock Insights or Options Insights shows no posts.**  
 These feeds are only populated if your logicalinvestor.net account includes that subscription. If your subscription is active but posts don't appear, log out and log back in to refresh your session.
 
-**I'm not receiving notifications.**  
-Check that notifications are enabled both in **Settings → Notifications** and in the iOS/Android system Settings for the app. Also confirm you have at least one author in the whitelist — without a filter, no notifications fire. If you are receiving some but missing others, review the Action Signal filter criteria above; substantive but non-actionable posts are intentionally filtered out at Standard level.
+**I'm not receiving notifications.**
+Check that push notifications are allowed in iOS Settings for the app, and that the in-app push level is not set to **None**.
+For local notifications, confirm they are enabled in **Settings → Notifications**.
+Note that an empty author list matches all authors — if you want to filter by author, add at least one name.
+If you are receiving some push alerts but missing others, the Standard level filters out non-actionable content by design; switch to **All Sean** if you want every post from Sean regardless of content.
 
 **Notifications are delayed.**  
 Background refresh timing is controlled by iOS, not the app. For the most timely alerts, ensure push notifications are enabled (Standard or All level) — these are server-driven and not subject to iOS scheduling constraints.
