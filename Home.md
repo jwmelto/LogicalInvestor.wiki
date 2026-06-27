@@ -262,12 +262,6 @@ Your login credentials are **not** synced — you'll log in separately on each d
 
 ## Troubleshooting
 
-**The app shows old content.**  
-Pull down to refresh. If feeds still don't update, check your internet connection.
-
-**Stock Insights or Options Insights shows no posts.**  
-These feeds are only populated if your logicalinvestor.net account includes that subscription. If your subscription is active but posts don't appear, log out and log back in to refresh your session.
-
 **I'm not receiving notifications.**
 Check that push notifications are allowed in iOS Settings for the app, and that the in-app push level is not set to **None**.
 For local notifications, confirm they are enabled in **Settings → Notifications**.
@@ -276,9 +270,6 @@ If you are receiving some push alerts but missing others, the Standard level fil
 
 **Notifications are delayed.**  
 Background refresh timing is controlled by iOS, not the app. For the most timely alerts, ensure push notifications are enabled (Standard or All level) — these are server-driven and not subject to iOS scheduling constraints.
-
-**I want to log in with a different account.**  
-Go to **Settings → Log Out**, then log in with the new credentials.
 
 ---
 
