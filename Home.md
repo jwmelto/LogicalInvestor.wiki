@@ -1,6 +1,17 @@
 # Logical Investor App — User Guide
 
-The Logical Investor app gives you access to the Members Area and forum content from logicalinvestor.net, directly on your iPhone or Android device.
+[Logical Investor](https://logicalinvestor.net) is a subscription service for investors who want clear, actionable guidance — without the confusion of mainstream financial media.
+Subscribers get a monthly newsletter, a weekly video, and daily forum interactions with Sean Hyman each weekday during market hours.
+If you're not yet a subscriber, you can learn more and sign up at [logicalinvestor.net](https://logicalinvestor.net).
+
+The app gives subscribers mobile access to that content, and exists for two reasons.
+
+**Alerts.** Email notifications are not always reliable, and monitoring email throughout the trading day isn't practical for everyone.
+When something actionable is posted, you want to know immediately — on your phone or Apple Watch, without needing to check anything.
+The app provides that through Apple Push Notifications, which are server-driven and arrive even when the app is not open.
+
+**Easier browsing.** The app tracks which posts you have read, flags topics with new content, and shows a snippet of the latest post so you can often judge whether something is worth opening without visiting the site.
+When you do need the full post, tapping it opens your browser with your login applied automatically.
 
 ---
 
