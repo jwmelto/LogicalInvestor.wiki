@@ -1,6 +1,6 @@
-# LogicalInvestor App — User Guide
+# Logical Investor App — User Guide
 
-The LogicalInvestor app gives you access to the Members Area and forum content from logicalinvestor.net, directly on your iPhone or Android device.
+The Logical Investor app gives you access to the Members Area and forum content from logicalinvestor.net, directly on your iPhone or Android device.
 
 ---
 
