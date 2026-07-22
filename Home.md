@@ -19,9 +19,7 @@ When you do need the full post, tapping it opens your browser with your login ap
 
 ### Logging In
 
-Open the app and enter your logicalinvestor.net username and password. These are the same credentials you use on the website. Tap **Log In**.
-
-The app stores your session securely in the device keychain. You will not need to log in again unless you explicitly log out.
+Open the app and enter your logicalinvestor.net username and password — the same credentials you use on the website — and tap **Log In**. Your credentials are never saved in the app; only a secure access token is stored in the device keychain, so you won't need to log in again unless you explicitly log out.
 
 <img width="480" alt="Simulator Screenshot - login" src="https://github.com/user-attachments/assets/4f0c9de2-ccc0-4013-a260-be0151b5fec0" />
 
@@ -43,15 +41,19 @@ After logging in, you'll see tabs at the bottom of the screen — one for each c
 | **Options Insights** | Options Insights forum (paid add-on) |
 | **Settings** | App preferences |
 
-Stock Insights and Options Insights are hidden by default. To see them, go to **Settings** and enable the toggles — the tabs will appear immediately. If you enable a tab but aren't subscribed to that service, it will be empty.
+Stock Insights and Options Insights are hidden by default. To see them, go to **Settings** and enable the toggles — the tabs will appear immediately. If you enable a tab but aren't subscribed to that service, the tab shows "You don't have access to this feed" rather than any content.
 
 When a tab has unread content, a red dot appears on it. Each tab also has a **Mark all read** button at the top — tap it to clear all unread indicators at once. This is especially handy when you first install and want to dismiss the historical backlog without reading everything.
+
+### Which tab opens first
+
+The app doesn't always open to the same tab. On launch, it returns to whichever tab you last viewed, as long as that tab still has unread content. Otherwise, it jumps to the first visible tab with unread content, checked in this order: Members Forum, Stock Insights, Options Insights, Members Area. If nothing has unread content, it returns to your last-viewed tab regardless; on a fresh install, with no tab history yet, it opens to Members Forum.
 
 ---
 
 ## Members Area
 
-The app opens to the Members Area by default. It shows the main newsletter posts in reverse chronological order — newest first. Each row shows the post title along with a snippet of the content, and the author and date.
+The Members Area shows the main newsletter posts in reverse chronological order — newest first. Each row shows the post title along with a snippet of the content, and the author and date.
 
 <img width="480" alt="Simulator Screenshot - members area" src="https://github.com/user-attachments/assets/afa62768-f7f0-4a7a-9ff9-253d4f744469" />
 
@@ -73,7 +75,7 @@ Silencing a topic only affects what you see in the app — it does not change wh
 
 To restore a hidden topic, go to **Settings** and tap the forum name (e.g., **Members Forum**) to expand its preferences. Any topics you have silenced appear in a **Silenced Topics** list at the bottom of that section. Tap **Re-subscribe** next to a topic to bring it back.
 
-<img width="480" alt="Simulator Screenshot - restore topic" src="https://github.com/user-attachments/assets/3ca80cc7-771e-4f47-93fa-5b11de945845" />
+<img width="480" alt="Simulator Screenshot - restore topic" src="restore-topic.png" />
 
 ### Browsing topics
 
@@ -110,7 +112,7 @@ When you have read all messages, the badge goes away.
 <img width="64" alt="icon with badge" src="https://github.com/user-attachments/assets/a12873e9-92a4-46ee-9630-330f40273cc3" />
 <img width="64" alt="icon without badge" src="https://github.com/user-attachments/assets/f57fc5f1-ac1d-4cc9-81fc-15c3a696066d" />
 
-You can control how often the app checks for new content while you're using it in **Settings → Refresh Interval**.
+You can control how often the app checks for new content while you're using it in **Settings → Refresh Interval**. Shorter intervals mean fresher content but more frequent network activity, which can affect battery life.
 
 ---
 
@@ -120,15 +122,7 @@ One of the main purposes of this app is to notify you when _actionable_ new post
 What each user considers "actionable" can be subjective,
 so the app lets you choose how broad or narrow your alerts should be.
 
-All alerting is server-driven: the app registers your device with our notification server, which polls logicalinvestor.net on your behalf and sends an Apple Push Notification when a post matches your chosen tier. There is no separate on-device alert pipeline — the same rules apply whether the app is open, backgrounded, or fully closed.
-
-Push notifications use the Apple Push Notification (APN) service to deliver to all your Apple devices.
-When the app first runs, it will ask you to allow notifications.
-If you don't allow, you will not receive any alerts — there is no local fallback.
-You can change this later in iOS Settings.
-
-A nice feature of APN is that if your iPhone is locked, the alert will be delivered to your connected Apple Watch.
-This does **not** require the app to be running.
+When the app first runs, it will ask you to allow notifications. If you don't allow, you will not receive any alerts (you can change this later in iOS Settings). Once allowed, the app registers your device with our notification server, which polls logicalinvestor.net on your behalf. When a post matches your chosen tier, an Apple Push Notification (APN) is sent to that device. The app does not need to be running to receive it — and if your iPhone is locked, iOS will mirror the alert to your paired Apple Watch.
 
 ### Alert Tiers
 
@@ -137,7 +131,7 @@ Choose a tier in **Settings → Notifications**. Each tier matches everything th
 | Tier | What triggers an alert |
 |------|------------------------|
 | **Members** | Members Area posts only. |
-| **Actionable** | Members Area, plus a forum post from Sean Hyman that reads as a buy/sell/trade call (and, for Stock/Options Insights, whose topic title starts with `*`). This is the default. |
+| **Actionable** | Members Area, plus a forum post from Sean Hyman that reads as a buy/sell recommendation (and, for Stock/Options Insights, whose topic title starts with `*`). This is the default. |
 | **Length** | Everything **Actionable** matches, plus any post at or above a length you choose, from an author on your own whitelist. |
 
 There is no separate "off" tier. To stop all alerts, deny (or later revoke) the notification permission in iOS Settings, or log out.
@@ -146,19 +140,29 @@ Hiding an optional forum (Stock Insights, Options Insights) in Settings also sto
 
 <img width="480" alt="Simulator Screenshot - Settings overview with Actionable tier selected" src="settings-overview.png" />
 
-#### Length tier: your own filters
+#### Members
 
-Selecting the **Length** tier reveals two controls unique to that tier:
+The narrowest tier: alerts on Members Area posts only. No forum or topic post ever triggers an alert under this tier, regardless of author or content. Nothing to configure.
+
+#### Actionable
+
+Adds forum posts that read as an actual buy/sell recommendation from Sean Hyman (for Stock Insights and Options Insights, the topic title must also start with `*`). This is the default tier.
+
+These matching rules are fixed — nothing here is user-configurable.
+
+> [!NOTE]
+> The **Actionable** tier's matching rules are tuned heuristically and will be refined over time as real-world data is collected.
+
+#### Length
+
+Adds any post at or above a length you choose, from an author on your own whitelist — on top of everything **Actionable** already matches. Selecting this tier reveals two controls unique to it:
 
 - **Minimum content length** — a slider from 0 (any length) up to 500 characters. Filters out short "Thanks" / "Good job" style replies.
 - **Author whitelist** — a list of names. Only posts from a listed author (case-insensitive, substring match — "sean" matches "Sean Hyman") count toward this tier. An empty list matches every author.
 
-These are the only user-configurable filters — the **Actionable** tier's rules are fixed and cannot be edited.
+These are the only user-configurable filters — the **Actionable** tier's rules above are fixed and cannot be edited.
 
 Changes to the tier, minimum length, or author list take effect when you tap **Apply**, not as you drag the slider or type.
-
-> [!NOTE]
-> The **Actionable** tier's matching rules are tuned heuristically and will be refined over time as real-world data is collected.
 
 <img width="480" alt="Simulator Screenshot - Length tier with min length, author whitelist, and Apply button" src="settings-length-apply.png" />
 
@@ -179,12 +183,6 @@ The server polls the forum on a market-aware schedule:
 - Every **15 minutes** during the late-day window (2:00 PM – 4:15 PM ET, weekdays)
 - Every **60 minutes** overnight and on weekends
 
-> [!IMPORTANT]
-> - You will not see a notification banner if the app is open in the foreground.
->   iOS suppresses banners for the currently active app.
->   The post will still appear when you view the feed.
-> - Push delivery depends on an active internet connection at the time the alert is sent, on both the server and your device.
-
 ---
 
 ## Settings
@@ -192,10 +190,10 @@ The server polls the forum on a market-aware schedule:
 | Setting | What it does |
 |---------|-------------|
 | **Hide snippets on read items** | Once a post is marked read, hide its content preview and show only the title. |
-| **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes). Shorter intervals can negatively affect battery life. |
-| **Stock Insights / Options Insights** | Show or hide these optional tabs. |
-| **Members Forum / Stock Insights / Options Insights** (expandable) | Tap a forum name to expand its preferences, including the **Silenced Topics** list for that forum. |
-| **Notifications** | Alert tier (Members / Actionable / Length) and, for the Length tier, the minimum content length and author whitelist. See the [Notifications](#notifications) section for details. |
+| **Refresh Interval** | See [Staying Current](#staying-current). |
+| **Stock Insights / Options Insights** | See [The Tabs](#the-tabs). |
+| **Members Forum / Stock Insights / Options Insights** (expandable) | See [Hiding a topic](#hiding-a-topic). |
+| **Notifications** | See [Notifications](#notifications). |
 | **Log Out** | Signs you out and returns to the login screen. |
 
 <img width="480" alt="Simulator Screenshot - Settings overview" src="settings-overview.png" />
@@ -214,12 +212,14 @@ Your login credentials are **not** synced — you'll log in separately on each d
 
 **I'm not receiving notifications.**
 Check that notifications are allowed in iOS Settings for the app.
-Note that an empty author list (Length tier) matches all authors — if you want to filter by author, add at least one name.
-If you are receiving some alerts but missing others, the **Actionable** tier filters out non-trade-call content by design; switch to **Length** with a low or zero minimum length if you want every post from an author, regardless of content.
-Silencing a topic does not stop push alerts for it — only which tier and author whitelist you've set control that.
+If you are receiving some alerts but missing others, the **Actionable** tier filters out content that doesn't read as a recommendation by design; switch to **Length** with a low or zero minimum length if you want every post from an author, regardless of content.
+
+**I'm getting too many notifications.**
+An empty author list (Length tier) matches all authors — add specific names to narrow it down.
+Silencing a topic does not stop push alerts for it — only the tier and author whitelist you've set control that.
 
 **Notifications are delayed.**  
-Delivery timing follows the server's market-aware poll schedule (see [Alert Latency](#alert-latency)) — it is not subject to iOS background-refresh scheduling constraints, since alerting no longer runs on-device.
+Delivery timing follows the server's market-aware poll schedule (see [Alert Latency](#alert-latency)).
 
 ---
 
@@ -228,3 +228,5 @@ Delivery timing follows the server's market-aware poll schedule (see [Alert Late
 The app communicates only with logicalinvestor.net. No data is sent to any third party.
 
 Your username and password are used once — to log in — and are never stored on the device. After a successful login, the app retrieves a personal access token that identifies your account to the site's content feeds. This token is stored in the device's encrypted keychain and is used for all subsequent content requests. You can view your personal access token at any time by visiting [logicalinvestor.net/my-feed-url](https://logicalinvestor.net/my-feed-url) while logged in.
+
+See the full [Privacy Policy](Privacy-Policy) for details.
