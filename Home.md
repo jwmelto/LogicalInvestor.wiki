@@ -144,7 +144,7 @@ There is no separate "off" tier. To stop all alerts, deny (or later revoke) the 
 
 Hiding an optional forum (Stock Insights, Options Insights) in Settings also stops push alerts for it.
 
-> *Screenshot needed: Settings → Notifications screen showing the tier selector (Members / Actionable / Length)*
+<img width="480" alt="Simulator Screenshot - Settings overview with Actionable tier selected" src="settings-overview.png" />
 
 #### Length tier: your own filters
 
@@ -160,13 +160,13 @@ Changes to the tier, minimum length, or author list take effect when you tap **A
 > [!NOTE]
 > The **Actionable** tier's matching rules are tuned heuristically and will be refined over time as real-world data is collected.
 
-> *Screenshot needed: Settings → Notifications screen showing author whitelist and minimum length slider under the Length tier*
+<img width="480" alt="Simulator Screenshot - Length tier with min length, author whitelist, and Apply button" src="settings-length-apply.png" />
 
 #### Adding Authors Quickly
 
 Long-press any post or topic preview and choose **Add author to alerts** to add that post's author directly to your **Length** tier whitelist, without opening Settings. This takes effect immediately — no need to tap Apply.
 
-> *Screenshot needed: long-press menu on a post showing "Add author to alerts"*
+<img width="480" alt="Simulator Screenshot - long-press menu showing Add author to alerts" src="long-press-menu.png" />
 
 ### Alert Latency
 
@@ -198,7 +198,7 @@ The server polls the forum on a market-aware schedule:
 | **Notifications** | Alert tier (Members / Actionable / Length) and, for the Length tier, the minimum content length and author whitelist. See the [Notifications](#notifications) section for details. |
 | **Log Out** | Signs you out and returns to the login screen. |
 
-> *Screenshot needed: Settings screen overview*
+<img width="480" alt="Simulator Screenshot - Settings overview" src="settings-overview.png" />
 
 ---
 
