@@ -67,7 +67,9 @@ The Members Forum, Stock Insights, and Options Insights tabs all work the same w
 
 ### Hiding a topic
 
-If a topic doesn't interest you, tap the **✕** button on the right side of its header row. The topic disappears immediately and will not reappear even as new posts are added to it.
+If a topic doesn't interest you, tap the **✕** button on the right side of its header row, then confirm by tapping **Silence**. The topic disappears from the list and will not reappear even as new posts are added to it.
+
+Silencing a topic only affects what you see in the app — it does not change which push alerts you receive for that topic. Use the notification tier and author settings below to control alerts.
 
 To restore a hidden topic, go to **Settings** and tap the forum name (e.g., **Members Forum**) to expand its preferences. Any topics you have silenced appear in a **Silenced Topics** list at the bottom of that section. Tap **Re-subscribe** next to a topic to bring it back.
 
@@ -116,61 +118,61 @@ You can control how often the app checks for new content while you're using it i
 
 One of the main purposes of this app is to notify you when _actionable_ new posts appear.
 What each user considers "actionable" can be subjective,
-so the app provides independent alerting mechanisms that work together to keep you aware of the content you consider important.
+so the app lets you choose how broad or narrow your alerts should be.
 
-### Push notifications (server-driven)
+All alerting is server-driven: the app registers your device with our notification server, which polls logicalinvestor.net on your behalf and sends an Apple Push Notification when a post matches your chosen tier. There is no separate on-device alert pipeline — the same rules apply whether the app is open, backgrounded, or fully closed.
 
-Push notifications use the Apple Push Notification (APN) service to deliver notifications to all your Apple devices.
-When the app first runs, it will ask you to allow push notifications.
-If you don't allow, you will get no push notifications.
-You can change this later in the iOS Settings.
+Push notifications use the Apple Push Notification (APN) service to deliver to all your Apple devices.
+When the app first runs, it will ask you to allow notifications.
+If you don't allow, you will not receive any alerts — there is no local fallback.
+You can change this later in iOS Settings.
 
-A nice feature of the APN is that if your iPhone is locked, the alert will be delivered to your connected Apple Watch.
+A nice feature of APN is that if your iPhone is locked, the alert will be delivered to your connected Apple Watch.
 This does **not** require the app to be running.
 
-#### Push Notification Level
+### Alert Tiers
 
-When you enable notifications, you choose how aggressively the server sends push alerts.
-This setting controls the **push** path only.
+Choose a tier in **Settings → Notifications**. Each tier matches everything the tier before it does, plus one more thing.
 
-| Level | What triggers a push |
-|-------|---------------------|
-| **All Sean** | Members Area always; every post from Sean in any forum or topic, regardless of content. |
-| **Standard** | Members Area always; forum posts from Sean that contain actionable content; starred SI/OI topics only. This is the default. |
-| **Minimal** | Members Area posts only. Forum posts are never pushed. |
-| **None** | No push notifications. |
+| Tier | What triggers an alert |
+|------|------------------------|
+| **Members** | Members Area posts only. |
+| **Actionable** | Members Area, plus a forum post from Sean Hyman that reads as a buy/sell/trade call (and, for Stock/Options Insights, whose topic title starts with `*`). This is the default. |
+| **Length** | Everything **Actionable** matches, plus any post at or above a length you choose, from an author on your own whitelist. |
 
-> *Screenshot needed: Settings → Notifications screen showing the push level selector (Minimal / Standard / All)*
+There is no separate "off" tier. To stop all alerts, deny (or later revoke) the notification permission in iOS Settings, or log out.
 
-#### Content Filters
+Hiding an optional forum (Stock Insights, Options Insights) in Settings also stops push alerts for it.
 
-Content filters are applied at the server to provide selected push notifications at the **Standard** level.
-Although the server filter parameters are configurable, they are not exposed to users.
-There is no way for a user to change them.
-A post must pass **all** filters to trigger an alert.
+> *Screenshot needed: Settings → Notifications screen showing the tier selector (Members / Actionable / Length)*
 
-1. **Forum/Topic Filter**:
-  Content from the "Members Area" always passes this filter.
-  For **Standard** alerts, the "Members Forum" and _starred_ SI or OI topics also pass this filter.
-  For **All** alerts, any forum/topic passes this filter.
-2. **Author Filter**:
-  For push notifications, the author must match (case-insensitive) the author filter.
-  This defaults to "sean hyman".
-3. **Actionable Filter**:
-  (only applies to **Standard** alerts)
-  Post content must match specific rules designed to identify buy/sell recommendations.
-  These rules will exclude most of the "other" forum content, such as price updates,
-  broader educational content, or "social media" type posts.
+#### Length tier: your own filters
+
+Selecting the **Length** tier reveals two controls unique to that tier:
+
+- **Minimum content length** — a slider from 0 (any length) up to 500 characters. Filters out short "Thanks" / "Good job" style replies.
+- **Author whitelist** — a list of names. Only posts from a listed author (case-insensitive, substring match — "sean" matches "Sean Hyman") count toward this tier. An empty list matches every author.
+
+These are the only user-configurable filters — the **Actionable** tier's rules are fixed and cannot be edited.
+
+Changes to the tier, minimum length, or author list take effect when you tap **Apply**, not as you drag the slider or type.
 
 > [!NOTE]
-> These patterns are tuned heuristically and will be refined over time as real-world data is collected.
+> The **Actionable** tier's matching rules are tuned heuristically and will be refined over time as real-world data is collected.
 
-#### Push Notification Latency
+> *Screenshot needed: Settings → Notifications screen showing author whitelist and minimum length slider under the Length tier*
 
-Push notifications operate based on an observed activity trend.
+#### Adding Authors Quickly
+
+Long-press any post or topic preview and choose **Add author to alerts** to add that post's author directly to your **Length** tier whitelist, without opening Settings. This takes effect immediately — no need to tap Apply.
+
+> *Screenshot needed: long-press menu on a post showing "Add author to alerts"*
+
+### Alert Latency
+
 Most forum posts occur in the pre-market to early afternoon.
 Later in the afternoon until market close there tends to be fewer posts.
-Outside of market hours, it is unlikely that you need a push notification from the forum.
+Outside of market hours, it is unlikely that you need an alert from the forum.
 
 The server polls the forum on a market-aware schedule:
 - Every **5 minutes** during trading hours (9:15 AM – 2:00 PM ET, weekdays)
@@ -181,71 +183,7 @@ The server polls the forum on a market-aware schedule:
 > - You will not see a notification banner if the app is open in the foreground.
 >   iOS suppresses banners for the currently active app.
 >   The post will still appear when you view the feed.
-> - Push delivery depends on an active internet connection at the time the alert is sent.
-
-### Background refresh notifications (device-driven)
-
-Separately, the app registers a background task with iOS.
-This task runs (approximately) on an interval specified in the settings.
-When new content is fetched, it is compared to the (local) filters.
-Any posts that pass these filters will generate a local alert.
-
-> [!IMPORTANT]
-> - **Apple controls the schedule**.
->   The app requests a refresh interval, but iOS decides when to actually run it,
->   and may delay it by hours based on battery, usage patterns, and other factors.
->   This is a platform constraint with no workaround.
-> - **Low Power Mode disables background refresh entirely**.
->   When your device is in Low Power Mode, iOS suspends background app activity.
-> - **Infrequently-used apps get deprioritized**.
->   iOS learns your usage patterns.
->   If you rarely open the app, iOS may run its background task less often or not at all.
-
-#### Content Filters
-
-Background alerts use a different set of filter criteria that is completely under user control.
-- **Enabled**: if background alerts are not enabled, none will be generated.
-- **Author List**:
-  In the preferences is a list of authors to alert on.
-  The list defaults to **"sean"**.
-  This will match "Sean Hyman" (but would also match "Sean Smith").
-  Users may manually add to this list, or long-press on a post preview to add an author to the filter list.
-  If the list is empty, it matches any author.
-- **Post Length**:
-  A minimum post length can be configured using the slider in the settings.
-  A length of 0 passes any post.
-  This filter allows suppression of alerts on "Thanks", "You're welcome", or "Good Job" type posts.
-- **Server Would Send**:
-  While not 100% accurate, this filter approximates whether a push notification should have been sent for the post.
-  If the post matches the (presumed) server criteria, it won't generate another local alert.
-
-> *Screenshot needed: Settings → Notifications screen showing author whitelist and minimum length slider*
-
-#### Adding Authors Quickly
-
-Long-press any post or topic preview to see a menu with two options:
-
-- **Add author to alerts**:
-  adds that post's author directly to your notification whitelist without typing.
-- **Report: missed alert**:
-  opens a pre-filled email to the developer to report a post that should have triggered a notification but didn't.
-  The email includes the post title, author, link, and the excerpt the app actually filtered on,
-  so the alert criteria can be reviewed and tuned.
-
-> *Screenshot needed: long-press menu on a post showing "Add author to alerts" and "Report: missed alert" options*
-
-### How they work together
-
-Push alerts are designed to ensure delivery of the most important alerts.
-Background alerts fill in any gaps, but are less reliable.
-Bear in mind that what should be alerted is **very** subjective.
-Some users want to be alerted ONLY on posts that require their immediate attention.
-Other users may want alerts whenever Sean posts,
-or may want to follow other authors as well.
-
-The push notifications are intentionally limited.
-By definition, they are "one size fits all" in implementation (but you have 3 "sizes" to choose from).
-Background alerts let each user be as verbose as they like.
+> - Push delivery depends on an active internet connection at the time the alert is sent, on both the server and your device.
 
 ---
 
@@ -253,10 +191,11 @@ Background alerts let each user be as verbose as they like.
 
 | Setting | What it does |
 |---------|-------------|
+| **Hide snippets on read items** | Once a post is marked read, hide its content preview and show only the title. |
 | **Refresh Interval** | How often the app checks for new content while you're using it (default: 30 minutes). Shorter intervals can negatively affect battery life. |
 | **Stock Insights / Options Insights** | Show or hide these optional tabs. |
 | **Members Forum / Stock Insights / Options Insights** (expandable) | Tap a forum name to expand its preferences, including the **Silenced Topics** list for that forum. |
-| **Notifications** | Push notification level (All Sean / Standard / Minimal / None) and local notification settings (enable/disable, author list, minimum content length). See the [Notifications](#notifications) section for details. |
+| **Notifications** | Alert tier (Members / Actionable / Length) and, for the Length tier, the minimum content length and author whitelist. See the [Notifications](#notifications) section for details. |
 | **Log Out** | Signs you out and returns to the login screen. |
 
 > *Screenshot needed: Settings screen overview*
@@ -274,13 +213,13 @@ Your login credentials are **not** synced — you'll log in separately on each d
 ## Troubleshooting
 
 **I'm not receiving notifications.**
-Check that push notifications are allowed in iOS Settings for the app, and that the in-app push level is not set to **None**.
-For local notifications, confirm they are enabled in **Settings → Notifications**.
-Note that an empty author list matches all authors — if you want to filter by author, add at least one name.
-If you are receiving some push alerts but missing others, the Standard level filters out non-actionable content by design; switch to **All Sean** if you want every post from Sean regardless of content.
+Check that notifications are allowed in iOS Settings for the app.
+Note that an empty author list (Length tier) matches all authors — if you want to filter by author, add at least one name.
+If you are receiving some alerts but missing others, the **Actionable** tier filters out non-trade-call content by design; switch to **Length** with a low or zero minimum length if you want every post from an author, regardless of content.
+Silencing a topic does not stop push alerts for it — only which tier and author whitelist you've set control that.
 
 **Notifications are delayed.**  
-Background refresh timing is controlled by iOS, not the app. For the most timely alerts, ensure push notifications are enabled (Standard or All level) — these are server-driven and not subject to iOS scheduling constraints.
+Delivery timing follows the server's market-aware poll schedule (see [Alert Latency](#alert-latency)) — it is not subject to iOS background-refresh scheduling constraints, since alerting no longer runs on-device.
 
 ---
 
